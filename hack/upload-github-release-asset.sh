@@ -20,13 +20,13 @@
 # upload-github-release-asset.sh github_api_token=TOKEN owner=stefanbuck repo=playground tag=v0.1.0 filename=./build.zip
 #
 
+# Do not trace commands that handle the GitHub token.
+set +x
+
 # Check dependencies.
 set -e
 # skipcq: SH-2034
 export xargs=$(which gxargs || which xargs)
-
-# Validate settings.
-[ "$TRACE" ] && set -x
 
 CONFIG=$*
 
